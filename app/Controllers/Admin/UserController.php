@@ -56,6 +56,13 @@ final class UserController extends AbstractController
             'users'      => $users,
             'roles'      => Role::all(),
             'adminCount' => $adminCount,
+            'adminNav'   => [
+                ['href' => '/admin/blog/posts', 'label' => 'Articles'],
+                ['href' => '/admin/blog/categories', 'label' => 'Catégories'],
+                ['href' => '/admin/blog/tags', 'label' => 'Tags'],
+                ['href' => '/admin/blog/comments', 'label' => 'Commentaires'],
+                ['href' => '/admin/users', 'label' => 'Utilisateurs'],
+            ],
         ]);
     }
 

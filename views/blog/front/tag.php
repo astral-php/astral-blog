@@ -1,4 +1,9 @@
-<div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+<?php
+
+declare(strict_types=1);
+
+?>
+<section class="blog-journal">
     <?= $viewEngine->partial('partials/astral-template/breadcrumb', [
         'items' => [
             ['label' => 'Blog', 'href' => '/blog'],
@@ -6,21 +11,20 @@
         ],
     ]) ?>
 
-    <div class="mb-10">
-        <p class="text-sm font-semibold text-ember uppercase tracking-[0.15em] mb-2">Tag</p>
-        <h1 class="font-display text-4xl font-bold text-ink">#<?= htmlspecialchars($tag->name, ENT_QUOTES, 'UTF-8') ?></h1>
-        <p class="mt-2 text-ink-muted text-sm"><?= (int) ($pagination['total'] ?? count($posts)) ?> article(s)</p>
-    </div>
+    <header class="blog-journal__intro">
+        <p class="eyebrow">Tag</p>
+        <h1>#<?= htmlspecialchars($tag->name, ENT_QUOTES, 'UTF-8') ?></h1>
+        <p class="hero-copy"><?= (int) ($pagination['total'] ?? count($posts)) ?> article(s)</p>
+    </header>
 
     <?php if ($posts === []): ?>
-        <?= $viewEngine->partial('partials/astral-template/empty-state', [
-            'title'       => 'Aucun article',
-            'message'     => 'Aucun article publié avec ce tag.',
-            'actionLabel' => 'Retour au blog',
-            'actionHref'  => '/blog',
-        ]) ?>
+        <div class="empty-panel">
+            <h3>Aucun article</h3>
+            <p>Aucun article publié avec ce tag.</p>
+            <a class="btn btn-primary" href="/blog">Retour au blog</a>
+        </div>
     <?php else: ?>
-        <div class="grid gap-6 sm:grid-cols-2">
+        <div class="feature-posts feature-posts--2">
             <?php foreach ($posts as $post): ?>
                 <?php
                 $tagsForPost = $postTags[$post->id] ?? [];
@@ -34,4 +38,4 @@
         require __DIR__ . '/partials/pagination.php';
         ?>
     <?php endif ?>
-</div>
+</section>

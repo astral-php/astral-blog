@@ -1,5 +1,6 @@
 /vendor/
 /database/*.sqlite
+!/database/demo.sqlite
 /.env
 /storage/logs/*
 !/storage/logs/.gitkeep

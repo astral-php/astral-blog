@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="warm" x1="80" y1="40" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="page" x1="160" y1="70" x2="360" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffaf5"/>
+      <stop offset="1" stop-color="#ffedd5"/>
+    </linearGradient>
+  </defs>
+  <path d="M320 0h200v390H180z" fill="url(#warm)" opacity=".92"/>
+  <rect x="118" y="62" width="268" height="248" rx="18" fill="#fff" stroke="#fed7aa" stroke-width="2"/>
+  <path d="M252 62v248" stroke="#fdba74" stroke-width="2"/>
+  <rect x="138" y="88" width="92" height="10" rx="5" fill="#ffedd5"/>
+  <rect x="138" y="112" width="78" height="8" rx="4" fill="#fed7aa"/>
+  <rect x="138" y="132" width="88" height="8" rx="4" fill="#fed7aa"/>
+  <rect x="138" y="152" width="70" height="8" rx="4" fill="#fed7aa"/>
+  <rect x="272" y="88" width="92" height="10" rx="5" fill="#ffedd5"/>
+  <rect x="272" y="112" width="84" height="8" rx="4" fill="#fed7aa"/>
+  <rect x="272" y="132" width="76" height="8" rx="4" fill="#fed7aa"/>
+  <rect x="272" y="152" width="90" height="8" rx="4" fill="#fed7aa"/>
+  <rect x="148" y="188" width="196" height="96" rx="12" fill="url(#page)" stroke="#fdba74"/>
+  <text x="246" y="244" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#c2410c">Astral Blog</text>
+  <circle cx="430" cy="286" r="42" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>
+  <path d="M418 286l8 8 16-18" stroke="#c2410c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="96" r="6" fill="#ea580c"/>
+  <circle cx="448" cy="78" r="4" fill="#fdba74"/>
+  <circle cx="78" cy="280" r="5" fill="#c2410c" opacity=".55"/>
+</svg>

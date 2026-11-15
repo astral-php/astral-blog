@@ -2,20 +2,49 @@
 
 Application **blog complet** pour [Astral](https://github.com/astral-php) — basée sur le starter + métier blog.
 
-Articles, catégories, tags, commentaires modérés, auth, admin utilisateurs.
+Articles, catégories, tags, commentaires modérés, auth, admin utilisateurs.  
+UI : **Nova Design orange** (maquette journal).
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
-[![Version](https://img.shields.io/badge/version-2.0.2-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue)](./CHANGELOG.md)
 
 > Écosystème : [Astral MVC](https://github.com/astral-php/astral) · [Packagist astral-php](https://packagist.org/packages/astral-php/).
 > App `create-project` — pas un package `require`.
 
 ## Installation
 
+### Option A — base démo (rendu réaliste)
+
+Inclut admin, 4 catégories, 6 articles publiés, tags et 1 commentaire approuvé.
+
 ```bash
-composer create-project astral-php/astral-blog:^2.0 mon-blog
+composer create-project astral-php/astral-blog:^2.1 mon-blog
 cd mon-blog
 cp .env.example .env
+composer nova:publish
+cp database/demo.sqlite database/blog.sqlite
+php -S 127.0.0.1:8083 -t public public/router.php
+```
+
+Connexion admin démo :
+
+| Champ | Valeur |
+|-------|--------|
+| E-mail | `admin@astral.local` |
+| Mot de passe | `password` |
+
+> La démo est versionnée (`database/demo.sqlite`). Pour la régénérer : `php database/build-demo.php`.
+
+### Option B — base vide
+
+Schéma seulement : premier compte via `/register`, puis contenu depuis l’admin.
+
+```bash
+composer create-project astral-php/astral-blog:^2.1 mon-blog
+cd mon-blog
+cp .env.example .env
+composer nova:publish
+# s’assurer que database/blog.sqlite n’existe pas (ou le supprimer)
 php bin/console migrate
 php -S 127.0.0.1:8083 -t public public/router.php
 ```
@@ -25,10 +54,11 @@ Ouvrir http://127.0.0.1:8083 → **Créer le compte admin** (`/register`) → pu
 ## En local (workspace)
 
 ```bash
-cd components-astral/astral-blog
+cd D:\laragon\www\astral-blog
 composer install
 cp .env.example .env
-php bin/console migrate
+cp database/demo.sqlite database/blog.sqlite   # ou : php bin/console migrate
+composer nova:publish
 composer run serve
 ```
 
@@ -41,7 +71,9 @@ composer run serve
 | Article + commentaires publics (modération) | ✅ |
 | Admin articles / catégories / tags / commentaires | ✅ |
 | Migrations SQLite / MySQL | ✅ |
-| `astral-php/astral-core` ^2.1 | ✅ |
+| `database/demo.sqlite` (aperçu maquette) | ✅ |
+| `astral-php/astral-core` ^2.2 + Nova Design orange | ✅ |
+| `astral-php/astral-form` (admin formulaires) | ✅ |
 
 ## Routes principales
 

@@ -1,5 +1,29 @@
 # Journal des modifications
 
+## [2.1.0] — 2026-11-15
+
+### Ajouté
+
+- **Nova Design** : `astral-nova-design:^1.1` + `astral-core:^2.2` + `astral-form:^0.2`
+- `composer nova:publish` → `public/assets/nova/`
+- `public/assets/css/blog.css` — composition métier (tokens orange)
+- `database/demo.sqlite` + `database/build-demo.php` (aperçu maquette)
+- Layouts template-nova (`admin`, `auth`, `marketing`) + partials navigation
+
+### Modifié
+
+- UI 100 % Nova orange (maquette journal) — plus de Tailwind CDN
+- Accueil : hero, à la une, catégories + CTA sur une ligne
+- Front blog (liste, article, catégorie, tag, fil d’Ariane, commentaires)
+- Admin blog + utilisateurs + profil (classes Nova / blog.css)
+- Navigation responsive (hamburger) + barre admin une ligne
+- Pagination Nova
+
+### Notes
+
+- News site reportée en fin de vague migrations apps (feuille 2.2).
+- Admin démo : `admin@astral.local` / `password` (via `demo.sqlite`).
+
 ## [2.0.2] — 2026-10-31
 
 ### Corrigé

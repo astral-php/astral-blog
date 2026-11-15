@@ -1,64 +1,166 @@
-<section style="padding: 1.5rem 0 0.5rem">
-    <p style="font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 0.75rem">
-        Application blog · v<?= htmlspecialchars((string) $version, ENT_QUOTES, 'UTF-8') ?>
-    </p>
-    <h1 style="font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,5vw,2.75rem);line-height:1.15;margin:0 0 1rem">
-        Astral Blog
-    </h1>
-    <p style="font-size:1.1rem;color:var(--muted);max-width:36rem;line-height:1.55;margin:0 0 1.75rem">
-        Blog complet (<strong style="color:var(--ink)">Nova orange</strong>) sur
-        <strong style="color:var(--ink)">astral-core</strong> :
-        articles, catégories, tags, commentaires modérés, auth et admin.
-    </p>
+<?php
 
-    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2.5rem">
-        <a class="btn btn-primary" href="/blog">Lire le blog</a>
-        <?php if (empty($hasUsers)): ?>
-            <a class="btn btn-ghost" href="/register">Créer le compte admin</a>
-        <?php elseif (!$auth->check()): ?>
-            <a class="btn btn-ghost" href="/login">Se connecter</a>
-        <?php elseif ($auth->is(\Core\Auth\Role::Admin)): ?>
-            <a class="btn btn-ghost" href="/admin/blog/posts">Admin articles</a>
-        <?php else: ?>
-            <a class="btn btn-ghost" href="/profile">Mon profil</a>
-        <?php endif ?>
+declare(strict_types=1);
+
+/** @var string $version */
+/** @var bool $hasUsers */
+/** @var list<\App\Models\Post> $posts */
+/** @var list<\App\Models\Category> $categories */
+/** @var array<int, \App\Models\Category> $categoriesById */
+/** @var array<int, int> $categoryCounts */
+/** @var string $websiteUrl */
+/** @var string $githubUrl */
+$posts = $posts ?? [];
+$categories = $categories ?? [];
+$categoriesById = $categoriesById ?? [];
+$categoryCounts = $categoryCounts ?? [];
+$categoryIcons = [
+    'developpement' => '</>',
+    'development'   => '</>',
+    'architecture'  => '⌂',
+    'carnet'        => '✎',
+    'tutoriels'     => '★',
+    'tutorials'     => '★',
+];
+$formatDate = static function (?string $value): string {
+    if ($value === null || $value === '') {
+        return '';
+    }
+    $ts = strtotime($value);
+    if ($ts === false) {
+        return $value;
+    }
+    $months = [
+        1 => 'janv.', 2 => 'févr.', 3 => 'mars', 4 => 'avr.',
+        5 => 'mai', 6 => 'juin', 7 => 'juil.', 8 => 'août',
+        9 => 'sept.', 10 => 'oct.', 11 => 'nov.', 12 => 'déc.',
+    ];
+    $m = (int) date('n', $ts);
+
+    return (int) date('j', $ts) . ' ' . ($months[$m] ?? date('M', $ts)) . ' ' . date('Y', $ts);
+};
+$ctaHref = empty($hasUsers) || !$auth->check()
+    ? '/register'
+    : ($auth->is(\Core\Auth\Role::Admin) ? '/admin/blog/posts/create' : '/blog');
+$ctaLabel = ($auth->check() && !$auth->is(\Core\Auth\Role::Admin))
+    ? 'Explorer les articles'
+    : 'Commencer à publier';
+?>
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">Le journal Astral</span>
+        <h1>Des idées à partager.<br><span>Des histoires à raconter.</span></h1>
+        <p class="hero-copy">
+            Publiez vos articles, organisez-les par catégories et échangez avec la communauté —
+            le journal de l’écosystème Astral PHP.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="/blog">Explorer les articles</a>
+            <a class="btn btn-ghost" href="<?= htmlspecialchars((string) $websiteUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Découvrir le projet</a>
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-frame">
+            <img src="/assets/img/blog-hero.svg" alt="" width="520" height="390">
+        </div>
     </div>
 </section>
 
-<?php if (!empty($posts)): ?>
-<section style="margin-bottom:2.5rem">
-    <h2 style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0 0 1rem">Derniers articles</h2>
-    <div class="grid gap-4 sm:grid-cols-3">
-        <?php foreach ($posts as $post): ?>
-            <article class="rounded-2xl bg-white border border-sand-deep p-5 shadow-sm">
-                <p class="text-xs uppercase tracking-wider text-ink-muted mb-2">
-                    <?= htmlspecialchars($post->published_at ?? $post->created_at, ENT_QUOTES, 'UTF-8') ?>
-                </p>
-                <h3 class="font-display text-lg font-semibold text-ink leading-snug">
-                    <a href="/blog/<?= htmlspecialchars($post->slug, ENT_QUOTES, 'UTF-8') ?>">
-                        <?= htmlspecialchars($post->title, ENT_QUOTES, 'UTF-8') ?>
-                    </a>
-                </h3>
-                <?php if ($post->excerpt !== ''): ?>
-                    <p class="mt-2 text-sm text-ink-muted leading-relaxed">
-                        <?= htmlspecialchars($post->excerpt, ENT_QUOTES, 'UTF-8') ?>
-                    </p>
-                <?php endif ?>
-            </article>
-        <?php endforeach ?>
+<section class="home-featured" aria-labelledby="featured-title">
+    <div class="section-heading">
+        <div>
+            <h2 id="featured-title">À la une</h2>
+            <p>Les derniers articles publiés sur le journal.</p>
+        </div>
+        <a class="section-link" href="/blog">Tous les articles →</a>
     </div>
-    <p style="margin-top:1rem">
-        <a href="/blog" class="text-sm font-semibold">Tous les articles →</a>
-    </p>
-</section>
-<?php else: ?>
-<section class="rounded-2xl border border-dashed border-sand-deep bg-white/70 px-6 py-10 text-center mb-8">
-    <h2 class="font-display text-xl font-semibold text-ink">Aucun article publié</h2>
-    <p class="mt-2 text-sm text-ink-muted">Créez un compte admin, puis publiez depuis l’admin blog.</p>
-    <?php if (!empty($hasUsers) && $auth->check() && $auth->is(\Core\Auth\Role::Admin)): ?>
-        <a href="/admin/blog/posts/create" class="inline-flex mt-5 px-4 py-2 rounded-full bg-ember text-white text-sm font-semibold no-underline">
-            Nouvel article
-        </a>
+
+    <?php if ($posts === []): ?>
+        <div class="empty-panel">
+            <h3>Aucun article publié</h3>
+            <p>Créez un compte admin, puis publiez depuis l’admin blog.</p>
+            <?php if (!empty($hasUsers) && $auth->check() && $auth->is(\Core\Auth\Role::Admin)): ?>
+                <a class="btn btn-primary" href="/admin/blog/posts/create">Nouvel article</a>
+            <?php elseif (empty($hasUsers)): ?>
+                <a class="btn btn-primary" href="/register">Créer le compte admin</a>
+            <?php endif ?>
+        </div>
+    <?php else: ?>
+        <div class="feature-posts feature-posts--home">
+            <?php foreach ($posts as $post): ?>
+                <?php
+                $category = ($post->category_id !== null) ? ($categoriesById[$post->category_id] ?? null) : null;
+                $date = $post->published_at ?? $post->created_at;
+                $tone = $category !== null ? strtolower($category->slug) : 'journal';
+                ?>
+                <article class="post-card" data-tone="<?= htmlspecialchars($tone, ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="post-card-media" aria-hidden="true">
+                        <span class="post-card-media-label">
+                            <?= htmlspecialchars($category?->name ?? 'Journal', ENT_QUOTES, 'UTF-8') ?>
+                        </span>
+                    </div>
+                    <div class="post-card-body">
+                        <div class="post-card-meta">
+                            <?php if ($category !== null): ?>
+                                <a class="cat-badge" href="/blog/category/<?= htmlspecialchars($category->slug, ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars($category->name, ENT_QUOTES, 'UTF-8') ?>
+                                </a>
+                            <?php endif ?>
+                            <time datetime="<?= htmlspecialchars((string) $date, ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars($formatDate((string) $date), ENT_QUOTES, 'UTF-8') ?>
+                            </time>
+                        </div>
+                        <h3>
+                            <a href="/blog/<?= htmlspecialchars($post->slug, ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars($post->title, ENT_QUOTES, 'UTF-8') ?>
+                            </a>
+                        </h3>
+                        <?php if ($post->excerpt !== ''): ?>
+                            <p><?= htmlspecialchars($post->excerpt, ENT_QUOTES, 'UTF-8') ?></p>
+                        <?php endif ?>
+                        <a class="read-more" href="/blog/<?= htmlspecialchars($post->slug, ENT_QUOTES, 'UTF-8') ?>">Lire l’article →</a>
+                    </div>
+                </article>
+            <?php endforeach ?>
+        </div>
     <?php endif ?>
 </section>
-<?php endif ?>
+
+<section class="home-bottom">
+    <?php if ($categories !== []): ?>
+        <div class="home-categories" aria-labelledby="categories-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="categories-title">Explorer par catégorie</h2>
+                    <p>Parcourez le journal selon vos centres d’intérêt.</p>
+                </div>
+            </div>
+            <div class="category-grid">
+                <?php foreach ($categories as $category): ?>
+                    <?php
+                    $icon = $categoryIcons[strtolower($category->slug)] ?? '◉';
+                    $count = (int) ($categoryCounts[$category->id] ?? 0);
+                    ?>
+                    <a class="category-card" href="/blog/category/<?= htmlspecialchars($category->slug, ENT_QUOTES, 'UTF-8') ?>">
+                        <span class="category-icon" aria-hidden="true"><?= htmlspecialchars($icon, ENT_QUOTES, 'UTF-8') ?></span>
+                        <strong><?= htmlspecialchars($category->name, ENT_QUOTES, 'UTF-8') ?></strong>
+                        <span><?= $count ?> article<?= $count > 1 ? 's' : '' ?></span>
+                    </a>
+                <?php endforeach ?>
+            </div>
+        </div>
+    <?php endif ?>
+
+    <aside class="home-cta" aria-labelledby="cta-title">
+        <div class="cta-icon" aria-hidden="true">✎</div>
+        <div class="cta-copy">
+            <h2 id="cta-title">Une idée à partager ?</h2>
+            <p>Rejoignez la communauté et publiez vos articles sur Astral Blog.</p>
+        </div>
+        <div class="cta-actions">
+            <a class="btn btn-primary" href="<?= htmlspecialchars($ctaHref, ENT_QUOTES, 'UTF-8') ?>">
+                <?= htmlspecialchars($ctaLabel, ENT_QUOTES, 'UTF-8') ?>
+            </a>
+        </div>
+    </aside>
+</section>
