@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 use Astral\TemplateNova\Template;
 
-$theme = $theme ?? 'maroon-light';
-$mode = $mode ?? 'system';
-$assetBase = rtrim((string) ($novaAssetBase ?? '/vendor/astral-php/astral-nova-css/dist'), '/');
+$theme = $theme ?? 'orange';
+$mode = $mode ?? 'light';
 $navItems = $adminNav ?? [['href' => '/admin', 'label' => 'Dashboard']];
 $title = $title ?? 'Administration';
 ?>
 <!doctype html>
-<html lang="<?= htmlspecialchars((string) ($lang ?? 'fr'), ENT_QUOTES, 'UTF-8') ?>" data-nova-theme="<?= htmlspecialchars((string) $theme, ENT_QUOTES, 'UTF-8') ?>" data-nova-mode="<?= htmlspecialchars((string) $mode, ENT_QUOTES, 'UTF-8') ?>">
+<html lang="<?= htmlspecialchars((string) ($lang ?? 'fr'), ENT_QUOTES, 'UTF-8') ?>" data-nova-univers="premium" data-nova-theme="<?= htmlspecialchars((string) $theme, ENT_QUOTES, 'UTF-8') ?>" data-nova-mode="<?= htmlspecialchars((string) $mode, ENT_QUOTES, 'UTF-8') ?>" data-nova-canvas="pale">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars((string) $title, ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars((string) ($brand ?? 'Astral'), ENT_QUOTES, 'UTF-8') ?></title>
-    <?php if (($novaEnabled ?? true) === true): ?><link rel="stylesheet" href="<?= htmlspecialchars((string) ($novaCss ?? $assetBase . '/nova.css'), ENT_QUOTES, 'UTF-8') ?>"><?php endif ?>
+    <script src="/assets/nova/nova-config.js"></script>
+    <script src="/assets/nova/nova-boot.js"></script>
     <?php if (!empty($head)): ?><?= $head ?><?php endif ?>
 </head>
 <body>
@@ -40,7 +40,6 @@ $title = $title ?? 'Administration';
         <main id="main-content" class="nova-page"><?= $content ?? '' ?></main>
     </div>
 </div>
-<?php if (!empty($novaJs)): ?><script type="module" src="<?= htmlspecialchars((string) $novaJs, ENT_QUOTES, 'UTF-8') ?>"></script><?php endif ?>
 <?php if (!empty($scripts)): ?><?= $scripts ?><?php endif ?>
 </body>
 </html>

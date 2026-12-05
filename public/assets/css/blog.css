@@ -1,9 +1,9 @@
-/* Astral Blog — composition métier (tokens = nova.css orange) */
+/* Astral Blog — composition métier (tokens Nova orange + canvas pale) */
 :root {
-            /* Nova orange */
+            /* Nova orange — soft / pale (pas de lavage crème page entière) */
             --ink: #431407;
             --muted: #875c43;
-            --paper: #fff7ed;
+            --paper: #ffffff;
             --panel: #ffffff;
             --line: #fed7aa;
             --accent: #c2410c;
@@ -13,18 +13,14 @@
             --nova-text: var(--ink);
             --nova-text-muted: var(--muted);
             --nova-border: var(--line);
-            --nova-background: var(--paper);
-            --nova-surface: var(--accent-soft);
+            /* laisser --nova-background / surface à Nova (pale = #fff) */
         }
         body {
   margin: 0;
   min-height: 100vh;
   font-family: "DM Sans", system-ui, sans-serif;
   color: var(--ink);
-  background:
-    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 55%),
-    radial-gradient(900px 400px at 100% 0%, var(--paper) 0%, transparent 50%),
-    var(--paper);
+  background: var(--nova-background, var(--paper));
 }
         a { color: var(--accent); text-decoration: none; }
         a:hover { text-decoration: underline; }
@@ -233,22 +229,21 @@
             max-width: 22rem; align-self: start; height: auto;
         }
         .post-card-media {
-            height: 3.75rem;
+            height: 3.25rem;
             flex: none;
             display: flex;
             align-items: center;
             padding: 0 1.05rem;
-            background:
-                linear-gradient(145deg, #fdba74 0%, var(--accent) 62%, #9a3412 100%);
+            background: var(--accent-soft);
+            border-bottom: 1px solid var(--line);
         }
         .post-card-media-label {
-            color: #fff;
+            color: var(--accent);
             font-family: Fraunces, Georgia, serif;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             font-weight: 700;
             letter-spacing: -0.01em;
             text-transform: none;
-            text-shadow: 0 1px 2px rgba(67, 20, 7, 0.28);
             line-height: 1.2;
             max-width: 100%;
             overflow: hidden;
@@ -257,17 +252,17 @@
         }
         .post-card[data-tone="developpement"] .post-card-media,
         .post-card[data-tone="development"] .post-card-media {
-            background: linear-gradient(145deg, #fb923c 0%, #c2410c 55%, #7c2d12 100%);
+            background: color-mix(in srgb, var(--accent-soft) 70%, #ffedd5);
         }
         .post-card[data-tone="architecture"] .post-card-media {
-            background: linear-gradient(145deg, #fdba74 0%, #ea580c 50%, #9a3412 100%);
+            background: color-mix(in srgb, var(--accent-soft) 85%, #fed7aa);
         }
         .post-card[data-tone="carnet"] .post-card-media {
-            background: linear-gradient(160deg, #ffedd5 0%, #f97316 45%, #c2410c 100%);
+            background: color-mix(in srgb, #fff 55%, var(--accent-soft));
         }
         .post-card[data-tone="tutoriels"] .post-card-media,
         .post-card[data-tone="tutorials"] .post-card-media {
-            background: linear-gradient(145deg, #fbbf24 0%, #ea580c 55%, #9a3412 100%);
+            background: color-mix(in srgb, var(--accent-soft) 75%, #fef3c7);
         }
         .post-card--list .post-card-media { display: none; }
         .post-card-date {
@@ -355,7 +350,7 @@
 
         .home-cta {
             display: flex; flex-direction: column; gap: 0.85rem;
-            background: linear-gradient(145deg, #ffedd5 0%, #fff7ed 55%, #ffedd5 100%);
+            background: var(--accent-soft);
             border: 1px solid var(--line); border-radius: 1.15rem; padding: 1.35rem 1.35rem 1.45rem;
             height: 100%;
         }

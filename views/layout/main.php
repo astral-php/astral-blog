@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-nova-theme="orange" data-nova-mode="light">
+<html lang="fr" data-nova-univers="premium" data-nova-theme="orange" data-nova-mode="light" data-nova-canvas="pale">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,9 @@
     <title><?= htmlspecialchars($title ?? 'Astral Blog', ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/nova/nova.css?v=1.1.0">
-    <link rel="stylesheet" href="/assets/nova/nova-icons.css?v=1.1.0">
     <link rel="stylesheet" href="/assets/css/blog.css">
+    <script src="/assets/nova/nova-config.js"></script>
+    <script src="/assets/nova/nova-boot.js"></script>
 </head>
 <body>
     <div class="wrap">
@@ -86,10 +86,9 @@
         </main>
 
         <footer>
-            Astral Blog · Nova Design orange ·
+            Astral Blog · Nova Premium orange ·
             <a href="https://github.com/astral-php/astral-blog" target="_blank" rel="noopener">GitHub</a>
         </footer>
     </div>
-    <script type="module" src="/assets/nova/nova.js?v=1.1.0"></script>
 </body>
 </html>

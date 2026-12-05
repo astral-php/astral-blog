@@ -3,12 +3,14 @@
 Application **blog complet** pour [Astral](https://github.com/astral-php) — basée sur le starter + métier blog.
 
 Articles, catégories, tags, commentaires modérés, auth, admin utilisateurs.  
-UI : **Nova Design orange** (maquette journal).
+UI : **Nova Design Premium × orange** (canvas pale, CDN jsDelivr — pas de `nova:publish`).
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
-[![Version](https://img.shields.io/badge/version-2.1.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.1-blue)](./CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
 
-> Écosystème : [Astral MVC](https://github.com/astral-php/astral) · [Packagist astral-php](https://packagist.org/packages/astral-php/).
+> Écosystème : [Astral MVC](https://github.com/astral-php/astral) · [Packagist astral-php](https://packagist.org/packages/astral-php/).  
 > App `create-project` — pas un package `require`.
 
 ## Installation
@@ -21,7 +23,6 @@ Inclut admin, 4 catégories, 6 articles publiés, tags et 1 commentaire approuv�
 composer create-project astral-php/astral-blog:^2.1 mon-blog
 cd mon-blog
 cp .env.example .env
-composer nova:publish
 cp database/demo.sqlite database/blog.sqlite
 php -S 127.0.0.1:8083 -t public public/router.php
 ```
@@ -43,7 +44,6 @@ Schéma seulement : premier compte via `/register`, puis contenu depuis l’admi
 composer create-project astral-php/astral-blog:^2.1 mon-blog
 cd mon-blog
 cp .env.example .env
-composer nova:publish
 # s’assurer que database/blog.sqlite n’existe pas (ou le supprimer)
 php bin/console migrate
 php -S 127.0.0.1:8083 -t public public/router.php
@@ -58,9 +58,10 @@ cd D:\laragon\www\astral-blog
 composer install
 cp .env.example .env
 cp database/demo.sqlite database/blog.sqlite   # ou : php bin/console migrate
-composer nova:publish
 composer run serve
 ```
+
+Nova : `public/assets/nova/nova-config.js` + `nova-boot.js` · `source: 'cdn'` · css/icons `@1.5.0` / `@1.0.0`.
 
 ## Contenu
 
@@ -72,27 +73,25 @@ composer run serve
 | Admin articles / catégories / tags / commentaires | ✅ |
 | Migrations SQLite / MySQL | ✅ |
 | `database/demo.sqlite` (aperçu maquette) | ✅ |
-| `astral-php/astral-core` ^2.2 + Nova Design orange | ✅ |
+| `astral-php/astral-core` ^2.2 + `astral-nova-design` ^1.2 | ✅ |
 | `astral-php/astral-form` (admin formulaires) | ✅ |
 
 ## Routes principales
 
 | Route | Description |
 |-------|-------------|
-| `/` | Accueil + derniers articles |
-| `/blog` | Liste + recherche `?q=` |
-| `/blog/:slug` | Article + commentaires |
-| `/blog/category/:slug` | Filtre catégorie |
-| `/blog/tag/:slug` | Filtre tag |
-| `/admin/blog/posts` | CRUD articles (admin) |
-| `/admin/blog/categories` | CRUD catégories |
-| `/admin/blog/tags` | CRUD tags |
-| `/admin/blog/comments` | Modération commentaires |
+| `/` | Accueil |
+| `/blog` | Journal (+ recherche `?q=`) |
+| `/blog/{slug}` | Article + commentaires |
+| `/blog/category/{slug}` · `/blog/tag/{slug}` | Filtres |
+| `/admin/blog/*` | Admin contenu |
+| `/login` · `/register` | Auth |
 
 ## Configuration
 
 ```env
 APP_NAME="Astral Blog"
+APP_VERSION=2.1.1
 AUTH_REGISTRATION=direct   # ou confirm
 DB_DRIVER=sqlite
 DB_DATABASE=database/blog.sqlite

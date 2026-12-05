@@ -1,11 +1,21 @@
 # Journal des modifications
 
+## [2.1.1] — 2026-12-05
+
+### Modifié
+
+- `astral-nova-design:^1.2` (css `^1.5` · template `^1.2` · icons `^1.0`)
+- Nova **Premium** × orange · canvas pale via `nova-config.js` + `nova-boot.js` (**CDN**)
+- Suppression de `composer nova:publish` / `post-update-cmd` (aligné starter CDN)
+- Layouts `main` / `admin` / `auth` / `marketing` : `data-nova-univers="premium"`
+- Accueil : bandeaux cartes soft (plus de dégradés saturés) · fond page pale (`--nova-background`)
+
 ## [2.1.0] — 2026-11-15
 
 ### Ajouté
 
 - **Nova Design** : `astral-nova-design:^1.1` + `astral-core:^2.2` + `astral-form:^0.2`
-- `composer nova:publish` → `public/assets/nova/`
+- `composer nova:publish` → `public/assets/nova/` (obsolète depuis 2.1.1)
 - `public/assets/css/blog.css` — composition métier (tokens orange)
 - `database/demo.sqlite` + `database/build-demo.php` (aperçu maquette)
 - Layouts template-nova (`admin`, `auth`, `marketing`) + partials navigation
